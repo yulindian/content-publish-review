@@ -23,7 +23,7 @@ SOURCE_STATES = {"verified": "已核验", "pending": "待核验", "missing": "�
                  "unverified": "未核验", "unavailable": "来源不可用",
                  "navigation_only": "仅定位入口，正文未核验",
                  "outdated": "需更新", "stale": "需更新"}
-KINDS = {"title": "标题", "body": "正文", "caption": "配文", "script": "脚本",
+KINDS = {"title": "标题", "body": "正文", "caption": "配文", "script": "脚本", "pinned_comment": "置顶评论",
          "subtitle": "字幕", "cover_text": "封面文字", "visual_observation": "画面观察",
          "audio_transcript": "音频转写"}
 _KEY = re.compile(

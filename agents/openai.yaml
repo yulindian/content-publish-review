@@ -1,4 +1,4 @@
 interface:
   display_name: "发布前内容审核"
-  short_description: "审口播和成片，按平台核对引流、收益、AI声明和隐私，定位原句或时间点"
-  default_prompt: "用 $content-publish-review 检查这份稿件或视频，优先看小红书口播，按目标平台标出原句、实际风险、官方条款和能直接念的改法，保留我的表达。"
+  short_description: "按需审核口播、封面、视频或发布全套材料，标明原句、时间点和未查项"
+  default_prompt: "用 $content-publish-review 做发布前审核，按平台列出需要修改的原句或镜头、依据、最小改法和未查项。"

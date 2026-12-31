@@ -4,6 +4,17 @@
 
 [下载 2.0 安装包](https://github.com/yulindian/content-publish-review/releases/tag/v2.0.0) · [查看技能入口](SKILL.md) · [口播审核示例](examples/spoken.md) · [规则与来源](references/platform-rules.md)
 
+## 按需审核
+
+2.1 版支持四种调用。只在你发起审核时运行。[项目定位、命令和复检方法](references/workflow.md)
+
+| 你可以说 | 核对内容 |
+| --- | --- |
+| 审核一下口播稿 | 原句、数字与功能依据、领取条件和互动去向 |
+| 审核一下封面 | 看原图，核对文字、二维码、隐私与承诺 |
+| 审核一下视频 | 成片指纹、实际语音、字幕、原帧与差异 |
+| 发布前审核 | 每个平台单独核对标题、正文、标签、置顶评论、封面、成片和声明 |
+
 ## 一句口播怎么审
 
 > 想拿我这份提示词，评论区扣 1。再加我主页的微信，我把模板发给你。
@@ -18,7 +29,7 @@
 
 ## 安装与使用
 
-下载发布页的 `content-publish-review-2.0.0.zip`，可对照同页 SHA256SUMS.txt 校验。解压后将整个 `content-publish-review` 目录放入宿主的技能目录，如 `~/.codex/skills/`。已有同名版本先备份。重新加载技能后，把稿件交给支持 Skill 的 AI 助手。
+使用当前目录或对应版本安装包。下载发布包时可对照同页 SHA256SUMS.txt 校验。解压后将整个 `content-publish-review` 目录放入宿主的技能目录，如 `~/.codex/skills/`。已有同名版本先备份。重新加载技能后，把稿件交给支持 Skill 的 AI 助手。
 
 ```text
 用 $content-publish-review 审这段小红书口播，优先看资料领取、工具亲测和效果承诺。

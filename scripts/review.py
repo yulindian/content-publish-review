@@ -8,9 +8,11 @@ import json
 import sys
 from pathlib import Path
 
-from review_core import (source_freshness, VERSION, PLATFORMS, SCENARIOS, ENTRIES, load_input, load_registry,
+from review_core import (bundle_digest, canonical_hash, source_freshness, VERSION, PLATFORMS, SCENARIOS,
+                         ENTRIES, load_input, load_registry,
                          prepare_bundle, review_template, build_report, write_outputs)
 from report_renderer import render_html, render_markdown
+from workflow import MODES, attach_assets, changes, discover
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,7 +31,18 @@ def parser():
     p = argparse.ArgumentParser(description='发布前文字预检与成片联合审核工具：整理材料、校验Agent分析、生成离线报告。不会自动执行语义审核。')
     p.add_argument('--version', action='version', version=VERSION)
     actions = p.add_subparsers(dest='command')
+    find = actions.add_parser('discover', help='只读列出本地项目候选与版本线索，不自动选稿')
+    find.add_argument('--root', type=Path)
+    find.add_argument('--mode', required=True, choices=MODES)
+    diff = actions.add_parser('diff', help='比较待审包，提示复检范围')
+    diff.add_argument('before', type=Path)
+    diff.add_argument('after', type=Path)
     prep = actions.add_parser('prepare', help='准备待审包和未完成分析模板')
+    prep.add_argument('--mode', choices=MODES)
+    prep.add_argument('--cover', type=Path, help='选定的本地封面图片')
+    prep.add_argument('--cover-note', help='查看原图后记录的封面文字和画面观察')
+    prep.add_argument('--cover-ocr', action='store_true', help='已有观察时也执行 OCR 和二维码检测')
+    prep.add_argument('--video', type=Path, help='核对成片原件与 --media 的 SHA-256')
     prep.add_argument('--media', type=Path, help='extract_video 生成的 media.json，可联审原稿')
     prep.add_argument('--profile', type=Path, help='可选的本地个人标准 JSON')
     prep.add_argument('--input', type=Path, help='UTF-8 JSON/TXT/MD/SRT')
@@ -58,6 +71,26 @@ def main(argv=None):
     if args.command is None:
         p.print_help(); return 0
     try:
+        if args.command == 'discover':
+            root = args.root
+            if not root:
+                config = ROOT/'projects.local.json'
+                if not config.is_file():
+                    raise ValueError('请用 --root 指定项目或账号目录')
+                value = read_json(config)['root']
+                if not isinstance(value, str) or not Path(value).is_absolute():
+                    raise ValueError('请提供本地项目绝对路径')
+                root = Path(value)
+            print(dump(discover(root, args.mode)), end='')
+            return 0
+        if args.command == 'diff':
+            packets = [read_json(args.before), read_json(args.after)]
+            for packet in packets:
+                if (bundle_digest(packet) != packet['bundle_sha256'] or
+                        canonical_hash(packet['input']) != packet['input_sha256']):
+                    raise ValueError('待审包已改变，请重新 prepare')
+            print(dump(changes(*packets)), end='')
+            return 0
         if args.command == 'check-rules':
             rules, sources, version = load_registry(args.registry)
             print(dump({'rules_version': version, 'rules': len(rules), 'sources': len(sources),
@@ -68,16 +101,22 @@ def main(argv=None):
                         'note': '本地状态不代表今天联网复核。'}), end='')
             return 0
         if args.command == 'prepare':
-            if not args.input and not args.media:
-                raise ValueError('至少提供 --input 或 --media')
+            if not args.input and not args.media and not args.cover:
+                raise ValueError('至少提供 --input 或 --media 或 --cover')
             inp = (load_input(args.input, args.platform, args.scenario, args.entry) if args.input else
                    dict(platforms=args.platform or [],scenario=args.scenario or 'ordinary',entry=args.entry or 'unspecified'))
+            if args.mode == 'script' and args.input and args.input.suffix.lower() in ('.txt', '.md'):
+                inp['materials'][0].update(id='script', kind='script')
             if args.media:
                 inp=merge(inp,args.media)
+            stage = attach_assets(inp, args.mode, args.cover, args.video, args.cover_note, args.cover_ocr)
             if args.profile:
                 inp['profile']=read_json(args.profile)
             rules, sources, version = load_registry(args.registry)
             bundle = prepare_bundle(inp, rules, sources, version, args.max_source_age_days)
+            if stage:
+                bundle['workflow'] = stage
+                bundle['bundle_sha256'] = bundle_digest(bundle)
             guide = ('# 待审材料使用说明\n\n'
                      '此目录只完成材料整理与机械线索定位，尚未做语义审阅。\n\n'
                      '1. Agent先读本Skill的SKILL.md、references/review-method.md与references/data-contract.md，通读references/checklist.md，口播另读references/spoken-review.md，成片读references/video.md。\n'
@@ -87,6 +126,8 @@ def main(argv=None):
                      '5. 用validate检查，再用render生成报告；命令见README。更换稿件或规则需重新prepare。\n\n'
                      f'平台：{", ".join(inp["platforms"])}；场景：{inp["scenario"]}；入口：{inp["entry"]}。\n'
                      '未明确商业性质时暂按普通分享；若实际为推广需重选场景。\n')
+            if stage:
+                guide += '按 references/workflow.md 逐项填写 workflow_checks，未查项保留 pending 并说明原因。\n'
             write_outputs(args.out, {'bundle.json': dump(bundle), 'review.json': dump(review_template(bundle)), 'review-guide.md': guide})
             print(f'已准备 {len(inp["materials"])} 份材料；语义审阅未完成。工作目录：{args.out.resolve()}')
             return 0

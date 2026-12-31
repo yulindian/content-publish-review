@@ -39,7 +39,7 @@ def context_leads(inp):
     flags=set(profile.get('visual_flags',[]))
     recent=[]
     for m in inp['materials']:
-        visual=m['kind']=='visual_observation'
+        visual=m['kind'] in ('visual_observation', 'cover_text')
         when=m.get('at_ms',m.get('start_ms'))
         channel='barcode' if visual and m['id'].endswith('-barcode') else 'text'
         values=set()

@@ -11,11 +11,12 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from context_checks import preferences, validate_media, context_leads
+from workflow import MODES, stage_results, template
 
-VERSION = '2.0.0'
+VERSION = '2.1.0'
 PLATFORMS = ('xiaohongshu', 'douyin', 'wechat_channels', 'wechat_mp', 'bilibili')
 KINDS = ('title', 'body', 'caption', 'script', 'subtitle', 'cover_text',
-         'visual_observation', 'audio_transcript')
+         'visual_observation', 'audio_transcript', 'pinned_comment')
 SCENARIOS = ('ordinary', 'commercial', 'commerce', 'boost', 'course', 'live')
 ENTRIES = ('unspecified', 'app', 'web', 'xhs_minitool_api', 'douyin_create_api')
 MAX_INPUT_BYTES = 5 * 1024 * 1024
@@ -256,7 +257,10 @@ def review_template(bundle):
     media=bundle['input'].get('media')
     unchecked=([{'area':'成片证据','reason':g} for g in media['gaps']] if media else
                [{'area':'最终媒体','reason':'未绑定成片证据，仅审提供的材料'}])
-    return {'schema_version': '1.0', 'input_sha256': bundle['input_sha256'],
+    if 'workflow' in bundle and not media:
+        unchecked = []
+    return {**({'workflow_checks': template(bundle['workflow']['mode'])} if 'workflow' in bundle else {}),
+            'schema_version': '1.0', 'input_sha256': bundle['input_sha256'],
             'bundle_sha256': bundle['bundle_sha256'], 'reviewer': '待填写实际审阅者',
             'reviewed_at': date.today().isoformat(), 'analysis_complete': False,
             'checked_material_ids': [], 'unchecked': unchecked,
@@ -269,7 +273,7 @@ def validate_analysis(bundle, a):
     if canonical_hash(bundle['input']) != bundle.get('input_sha256') or bundle_digest(bundle) != bundle.get('bundle_sha256'):
         raise ValueError('待审包内容或规则已变，请重新prepare并审阅')
     allowed = {'schema_version', 'input_sha256', 'bundle_sha256', 'reviewer', 'reviewed_at', 'analysis_complete',
-               'checked_material_ids', 'unchecked', 'rule_checks', 'findings', 'notes'}
+               'checked_material_ids', 'unchecked', 'rule_checks', 'findings', 'notes', 'workflow_checks'}
     if not isinstance(a, dict) or set(a) - allowed:
         raise ValueError('分析含未知字段；不支持通过率、总分或保证')
     if a.get('schema_version') != '1.0' or a.get('input_sha256') != bundle['input_sha256'] or a.get('bundle_sha256') != bundle['bundle_sha256']:
@@ -346,23 +350,26 @@ def validate_analysis(bundle, a):
                 raise ValueError('公约的AI辅助说明建议只作编辑提醒，实际生成内容请单独核查')
             if any(seen.get((rid, p)) != 'checked' for rid in ris for p in ps if (rid, p) in pairs):
                 raise ValueError('规则判断对应条款尚未完成核对')
+    return stage_results(bundle, a)
 
 
 def build_report(bundle, a):
-    validate_analysis(bundle, a)
+    missing, records = validate_analysis(bundle, a)
     current_sources = [dict(s, freshness=source_freshness(s, date.today(), bundle['max_source_age_days'])) for s in bundle['sources']]
     gaps = any(s.get('evidence_status') != 'verified' or s.get('freshness') != 'current' for s in current_sources)
     gaps = gaps or any(r.get('status') != 'active' for r in bundle['rules'])
     gaps = gaps or any(not any(p == platform for _, p in rule_pairs(bundle)) for platform in bundle['input']['platforms'])
     media=bundle['input'].get('media')
     unchecked=list(a['unchecked'])
+    stage = bundle.get('workflow')
+    unchecked.extend(item for item in missing if item not in unchecked)
     if media:
         for reason in media['gaps']:
             if not any(item['reason']==reason for item in unchecked):
                 unchecked.append({'area':'成片证据','reason':reason})
     if not a['analysis_complete']: status = 'incomplete'
     elif any(f['basis'] in ('official', 'inference') and f['severity'] in ('high', 'medium') for f in a['findings']): status = 'revise'
-    elif gaps or (media and media['gaps']) or any(c['status'] == 'pending' for c in a['rule_checks']) or any(f['basis'] == 'pending' and f['severity'] in ('high', 'medium') for f in a['findings']): status = 'needs_evidence'
+    elif gaps or (stage and unchecked) or (media and media['gaps']) or any(c['status'] == 'pending' for c in a['rule_checks']) or any(f['basis'] == 'pending' and f['severity'] in ('high', 'medium') for f in a['findings']): status = 'needs_evidence'
     else: status = 'no_obvious_issue'
     rr = {r['id']: r for r in bundle['rules']}
     fs = []
@@ -384,13 +391,18 @@ def build_report(bundle, a):
         limitations[0] = (f"成片 {media['duration']} 秒，{media['sampling']}，共 {media['frame_count']} 帧。"
                           f"文字识别 {media['ocr']}。二维码 {media['qr']}。抽样与识别可能漏检，不能证明全片无风险。")
     if gaps: limitations.append('存在未取得现行依据或超过复核周期的来源，见资料状态；不能据此作完整平台合规结论。')
+    scope = '已提供材料与成片提取证据' if media else '仅所提供文字材料'
+    if stage:
+        scope = MODES[stage['mode']] + ' · ' + ('成片提取证据与所附材料' if media else '所附材料与观察记录')
+        scope += ''.join(f" · {key} SHA256 {digest[:12]}" for key, digest in stage['assets'].items())
     return {'schema_version': '1.0', 'tool_version': VERSION, 'input_sha256': bundle['input_sha256'],
             'bundle_sha256': bundle['bundle_sha256'], 'reviewed_at': a['reviewed_at'], 'reviewer': a['reviewer'],
             'analysis_complete': a['analysis_complete'],
-            'summary': {'status': status, 'label': LABELS[status], 'scope': '已提供材料与成片提取证据' if media else '仅所提供文字材料', 'platforms': bundle['input']['platforms']},
+            'summary': {'status': status, 'label': LABELS[status], 'scope': scope, 'platforms': bundle['input']['platforms']},
+            **({'workflow': stage, 'workflow_checks': a['workflow_checks']} if stage else {}),
             'materials': bundle['input']['materials'], 'coverage': {'checked_material_ids': a['checked_material_ids'], 'unchecked': unchecked, 'media':media},
             'findings': fs, 'source_status': current_sources, 'limitations': limitations,
-            'context_leads':bundle.get('context_leads',[]), 'mechanical_leads': bundle['mechanical_leads'], 'rule_checks': a['rule_checks'], 'notes': a['notes']}
+            'context_leads':bundle.get('context_leads',[]), 'mechanical_leads': bundle['mechanical_leads'], 'rule_checks': a['rule_checks'], 'notes': records + a['notes']}
 
 
 def write_outputs(root, files):

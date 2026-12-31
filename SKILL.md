@@ -1,8 +1,8 @@
 ---
 name: content-publish-review
-description: 用户要审口播稿、查短视频违规风险、发布前合规检查或按平台降低文案风险时使用。优先小红书，也支持抖音、视频号、公众号、B站的文案、成片和原稿差异复核。用户担心被拒、引流、营销或希望审成片时适用。检查引流、资料领取、真实体验、收益承诺、AI标识，给有依据的口语改法。不用于预测流量、保证过审、规避审核或自动发布。
+description: 用户说审核一下口播稿、审核一下封面、审核一下视频、发布前审核，或要检查短视频和文案的违规风险时使用。支持指定项目、最新一期和改后复检。优先小红书，支持抖音、视频号、公众号和B站。检查导流、事实与承诺、隐私、AI标识及标题封面与成片的一致性。给原句、依据和最小改法。不用于分镜审批、纯美术点评、流量预测或自动发布。
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   license: "MIT"
 ---
 
@@ -12,11 +12,15 @@ metadata:
 
 ## 开始
 
+只在用户要求审核时执行。按[按需审核](references/workflow.md)选择模式，口播稿用 script，封面用 cover，成片用 video，发布前综合检查用 release。使用 prepare --mode，保留原件并按版本新建输出目录。只查用户要求的部分。图文或其他纯文字仍可沿用无模式的 prepare。
+
+优先使用当次指定的文件或粘贴内容。用户说“最新一期”时，在已授权的项目根目录用 discover 查候选，核对定稿记录、重录和实际导出版本。只在影响选择且证据不足时询问。存在 projects.local.json 时按该本机账号配置选平台，用户的明确要求优先。审核后不修改制作状态。
+
 先读[审核方法](references/review-method.md)与[平台覆盖](references/platform-rules.md)，只读取目标平台和场景适用的规则。来源和日期见`resources/sources.json`，结构化规则见`resources/rules.json`。规则状态可能变化，按[来源更新政策](references/source-policy.md)核对适用条款，不把历史核验说成今天已联网刷新。
 
 逐项对照[58 项排查清单](references/checklist.md)，按风险和材料范围决定适用性。清单本身不作官方依据。成片先读[成片与口播联合复核](references/video.md)，同时提供原稿时传 --input 和 --media。分别审查实际语音、字幕和原帧，按时间列出新增或矛盾内容及未查项。不能把自动识别或抽样当作全片已核。
 
-口播、视频文案、字幕或转录稿必读[口播审核](references/spoken-review.md)。未指定平台的口播默认先查小红书并告知范围。明确指定其他平台时只按指定范围查。不要因为缺标题、成片或发布设置就搁置已给文字。
+口播、视频文案、字幕或转录稿必读[口播审核](references/spoken-review.md)。未指定平台或账号默认值时先查小红书并告知范围。明确指定其他平台时只按指定范围查。不要因为缺标题、成片或发布设置就搁置已给文字。
 
 识别用户已有材料、目标平台、普通分享／推广／带货／投放／课程／直播与投稿入口；足够就开始，只有关键缺口才问。已有文字／字幕直接复用；只提供视频链接时说明需要能实际读取的画面／转写能力，不能假称看过或自动跑全片。
 
@@ -40,7 +44,7 @@ python "<skill-dir>/scripts/review.py" validate --bundle "<工作目录>/bundle.
 python "<skill-dir>/scripts/review.py" render --bundle "<工作目录>/bundle.json" --analysis "<工作目录>/review.json" --out "<报告目录>"
 ```
 
-prepare生成的是**未完成模板**。Agent须读完整待审包，实际填写checked_material_ids、逐平台rule_checks和findings，再设analysis_complete。缺少或过期来源写pending；未完成材料覆盖不能生成完整分析。不得仅把布尔值改成true。
+prepare 生成的是**未完成模板**。Agent 须读完整待审包，实际填写 checked_material_ids、逐平台 rule_checks、模式对应的 workflow_checks 和 findings，再设 analysis_complete。缺少或过期来源写 pending，未完成材料覆盖不能生成完整分析。不得仅把布尔值改成 true。
 
 代码检查格式、证据引用和输入版本，不证明模型判断绝对正确；核对适用的个人配置、行号及跨帧线索，个人要求只用 personal。每次先运行 check-rules 或按本地日期计算时效。默认30天为本地复核周期。对超期、版本冲突或专项新规先查官方页，按来源政策处理，不能只改日期或延长周期。没有Python或文件工具时按同一方法在聊天交简表，如实说明未做工具校验。
 

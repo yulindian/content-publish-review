@@ -23,6 +23,10 @@ platforms支持xiaohongshu、douyin、wechat_channels、wechat_mp、bilibili；s
 
 TXT/MD按一个body材料导入；SRT保留有效字幕时间，每条成为subtitle材料。成片经 extract_video.py 另提取，使用 --media 合并。
 
+## 2.1 按需审核
+
+新增材料类型 pinned_comment。指定 --mode 时 bundle 增加 workflow，记录 mode、assets 中的原件 SHA-256、warnings 和可选的 cover_observed 与 recognition。它们纳入 bundle_sha256。review.json 按模板提供 workflow_checks，report.json 同时保留两者。具体状态、材料要求和逐平台限制见[按需审核](workflow.md)。无模式时兼容原有输入和报告。
+
 ## 2.0 扩展字段
 
 沿用 1.0 JSON 基础结构。材料可用非负整数 at_ms 表示单帧时间点，不与 start_ms/end_ms 同用。输入 profile 对象支持 platforms 数组、visual_flags 数组与 requirements 文字列表。可选类别 url、suspected_url、email、ip_address、physical_address、contact、barcode、secret。未显式配置时不启用。个人标准只对选定平台有效，线索会给出 personal_platforms，逐条要求由审阅者结合原始证据确认。命令行 --profile 覆盖输入同名字段。
