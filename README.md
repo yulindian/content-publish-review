@@ -2,7 +2,7 @@
 
 一个中文开源 Skill。录制前审口播、标题和文案，发布前把成片中的语音、字幕和画面证据放在一起复核。默认先看小红书，也支持抖音、微信视频号、微信公众号和 B 站。
 
-[下载 2.0 安装包](https://github.com/yulindian/content-publish-review/releases/tag/v2.0.0) · [查看技能入口](SKILL.md) · [口播审核示例](examples/spoken.md) · [规则与来源](references/platform-rules.md)
+[下载最新版安装包](https://github.com/yulindian/content-publish-review/releases/latest) · [查看技能入口](SKILL.md) · [口播审核示例](examples/spoken.md) · [规则与来源](references/platform-rules.md)
 
 ## 按需审核
 
