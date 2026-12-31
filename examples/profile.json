@@ -1,0 +1,16 @@
+{
+  "platforms": [
+    "xiaohongshu",
+    "douyin"
+  ],
+  "visual_flags": [
+    "email",
+    "physical_address",
+    "secret",
+    "barcode",
+    "contact"
+  ],
+  "requirements": [
+    "复核录屏中的个人邮箱、密钥、住址与二维码。公开教程里的域名按上下文判断。"
+  ]
+}

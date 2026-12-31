@@ -1,0 +1,24 @@
+{
+  "platforms": [
+    "xiaohongshu"
+  ],
+  "scenario": "ordinary",
+  "materials": [
+    {
+      "id": "intro",
+      "kind": "script",
+      "text": "第一步打开工具，先把会议记录整理成待办。别信那些说学会就能月入三万的人。"
+    },
+    {
+      "id": "end",
+      "kind": "script",
+      "text": "想拿我这份提示词，评论区扣1。再加我主页的微信，我把模板发给你。"
+    }
+  ],
+  "ai_usage": {
+    "text": "no",
+    "image": "no",
+    "audio": "no",
+    "video": "no"
+  }
+}

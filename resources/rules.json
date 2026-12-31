@@ -1,0 +1,2055 @@
+{
+  "version": "2026-12-31.2",
+  "rules": [
+    {
+      "id": "AI-DECLARATION",
+      "title": "发布生成合成内容时主动声明并使用标识功能",
+      "platforms": [
+        "*"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "CAC-AI-LABEL"
+      ],
+      "section": "第十条第一款",
+      "summary": "先确认本次材料是否使用生成合成内容，再检查声明及平台提供的标识功能；不能凭文风、外国 AI 名称或教程关键词断定存在未标识违规。",
+      "review_questions": [
+        "文字、图片、声音和视频各自是否存在生成合成使用？",
+        "本次发布是否已主动声明并使用对应标识功能？未提供最终发布设置时是否保留待核？"
+      ],
+      "not_applicable_examples": [
+        "仅讨论 AI 新闻且确认发布材料未使用生成合成内容；提及产品名本身不足以触发标识结论。"
+      ]
+    },
+    {
+      "id": "AI-LABEL-INTEGRITY",
+      "title": "不得恶意破坏生成合成内容标识",
+      "platforms": [
+        "*"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "CAC-AI-LABEL"
+      ],
+      "section": "第十条第二款",
+      "summary": "核查是否恶意删除、篡改、伪造或隐藏规定的标识，或提供相应工具服务；仅有导出、裁剪字样不能证明恶意，文本不能验证文件元数据。",
+      "review_questions": [
+        "是否有明确移除或伪造 AI 标识的行为、意图或服务承诺？",
+        "有无文件/操作证据；只有说明文字时是否保留元数据检查缺口？"
+      ],
+      "not_applicable_examples": [
+        "正常编辑画幅且保留应有标识，没有证据显示恶意破坏。"
+      ]
+    },
+    {
+      "id": "AD-TRUTHFULNESS",
+      "title": "商业宣传的性能、价格和效果表述应真实清楚",
+      "platforms": [
+        "*"
+      ],
+      "scenarios": [
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "CN-AD-LAW"
+      ],
+      "section": "第二条；第四条；第八条；第二十八条",
+      "summary": "先识别推销商品或服务的商业广告活动，再核查功能、价格、允诺与实际依据；未提交依据应请求补证，不能把无法核验直接写成已证实虚假。",
+      "review_questions": [
+        "是否直接或间接推销商品/服务？",
+        "数字、效果、价格、适用条件和限制是否有证据且表述清楚？"
+      ],
+      "not_applicable_examples": [
+        "无推销目的的个人经历；仍需按适用平台规则核查事实，不自动适用本条广告结论。"
+      ]
+    },
+    {
+      "id": "AD-ABSOLUTE-CLAIMS",
+      "title": "在商业广告语境审查绝对化与最高级表述",
+      "platforms": [
+        "*"
+      ],
+      "scenarios": [
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "CN-AD-LAW",
+        "CN-ABSOLUTE"
+      ],
+      "section": "第二条；第九条第三项；执法指南二、五至七",
+      "summary": "核查广告中最高级等表述的完整语境；第一、最佳等机械命中只是线索，须识别主张对象、范围及是否构成广告用语，不维护无上下文禁词表。",
+      "review_questions": [
+        "该词是否用于宣传商品或服务的等级、优势？",
+        "是否只是序号、时间顺序、原文引用或对非广告事实的描述？",
+        "是否仅为自身比较、真实时空顺序或有据可查的限定排名？核对不误导等条件，证据不足待核。"
+      ],
+      "not_applicable_examples": [
+        "教程中的第一步；无推销语境的第一次使用记录。"
+      ]
+    },
+    {
+      "id": "AD-IDENTIFIABILITY",
+      "title": "广告应能被辨认",
+      "platforms": [
+        "*"
+      ],
+      "scenarios": [
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "CN-AD-LAW"
+      ],
+      "section": "第二条；第十四条",
+      "summary": "审查商业推广是否掩饰广告性质，并结合实际发布方式核查显著标识；不得因出现品牌名就把普通讨论判成广告，也不能只凭正文判断最终发布标签。",
+      "review_questions": [
+        "是否有商业推广关系或推销目的？",
+        "受众能否辨明广告性质；发布页标签和显著程度是否有材料证明？"
+      ],
+      "not_applicable_examples": [
+        "普通用户无商业推广目的的产品问题讨论。"
+      ]
+    },
+    {
+      "id": "AD-CITATION-EVIDENCE",
+      "title": "广告中的数据与引证应有出处及适用边界",
+      "platforms": [
+        "*"
+      ],
+      "scenarios": [
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "CN-AD-LAW"
+      ],
+      "section": "第十一条",
+      "summary": "核查广告中统计、研究与引用的准确性、出处、适用范围和有效期限；注明来源不等于取得素材使用权。",
+      "review_questions": [
+        "能否定位原始数据/引文，且没有删去关键限制？",
+        "原资料的样本、适用范围、有效期是否在广告中清楚呈现？"
+      ],
+      "not_applicable_examples": [
+        "未作外部数据、研究结论或引文背书的商业内容；另行核查其他广告主张。"
+      ]
+    },
+    {
+      "id": "AD-EDUCATION-PROMISES",
+      "title": "教育培训广告不得保证效果或考试结果",
+      "platforms": [
+        "*"
+      ],
+      "scenarios": [
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "CN-AD-LAW"
+      ],
+      "section": "第二十四条第一项",
+      "summary": "在教育培训广告中核查明示或暗示保证升学、考试、证书或培训效果的承诺；先确认业务属性，不把所有知识分享当培训广告。",
+      "review_questions": [
+        "是否推广教育或培训服务？",
+        "保过、保证学会、确定提分等是否构成效果或结果保证，而非明确的服务内容描述？"
+      ],
+      "not_applicable_examples": [
+        "无课程销售目的的学习经验分享；课程列明教学章节本身不等于结果保证。"
+      ]
+    },
+    {
+      "id": "DY-TITLE-CONTENT",
+      "title": "抖音不得用夸张标题造成题文严重不符",
+      "platforms": [
+        "douyin"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "DY-USER-AGREEMENT"
+      ],
+      "section": "4.3(1)",
+      "summary": "对照已提供的正文、脚本和字幕核查夸张标题是否与内容严重不符；须说明具体承诺与材料差异，不能只因有悬念、数字或概括就认定平台违规。",
+      "review_questions": [
+        "标题中的对象、数量、结果和时效是否与实际材料对应？",
+        "不一致是否达到严重误导；缺少完整视频或正文时是否保留待核？"
+      ],
+      "not_applicable_examples": [
+        "正文支持、未改变核心事实的简明概括或正常设问标题。"
+      ]
+    },
+    {
+      "id": "VC-TITLE-CONTENT",
+      "title": "视频号夸张标题与严重不符",
+      "platforms": [
+        "wechat_channels"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-CHANNELS"
+      ],
+      "section": "视频号5.2.1",
+      "summary": "夸张标题是否与视频内容严重不符？",
+      "review_questions": [
+        "标题承诺、对象、数量、结论和时效是否与材料对应？",
+        "缺少画面或正文时是否保留待核，避免臆测题文不符？"
+      ],
+      "not_applicable_examples": [
+        "有正文支撑、未改变核心事实的简洁概括或设问标题。"
+      ]
+    },
+    {
+      "id": "MP-TITLE-CONTENT",
+      "title": "公众号误导标题与内容",
+      "platforms": [
+        "wechat_mp"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-MP"
+      ],
+      "section": "公众号三、4.11",
+      "summary": "核查夸大、煽动、断章取义、题文不符、滥用标点、旧闻翻炒。",
+      "review_questions": [
+        "标题承诺、对象、数量、结论和时效是否与材料对应？",
+        "缺少画面或正文时是否保留待核，避免臆测题文不符？"
+      ],
+      "not_applicable_examples": [
+        "有正文支撑、未改变核心事实的简洁概括或设问标题。"
+      ]
+    },
+    {
+      "id": "VC-INDUCED-INTERACTION",
+      "title": "结合奖励、强制或胁迫审查诱导互动",
+      "platforms": [
+        "wechat_channels"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-CHANNELS"
+      ],
+      "section": "视频号4.4.1—4.4.2",
+      "summary": "核查奖品、资料、抽奖机会或胁迫、煽动换取分享、关注、点赞、评论。",
+      "review_questions": [
+        "是否以奖品、资料、解锁或抽奖资格交换指定互动？",
+        "是否设置强制分享/关注条件，或用诅咒、道德绑架胁迫？本平台条文是否覆盖该行为？"
+      ],
+      "not_applicable_examples": [
+        "无奖励、强制或胁迫的相关话题讨论邀请；仍需查看完整语境。"
+      ]
+    },
+    {
+      "id": "MP-INDUCED-INTERACTION",
+      "title": "结合奖励、强制或胁迫审查诱导互动",
+      "platforms": [
+        "wechat_mp"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-MP"
+      ],
+      "section": "公众号三、3.3.1—3.3.2",
+      "summary": "核查强制或以实物、积分、信息等诱导分享至朋友圈或关注公众号。普通评论不能套用视频号条款。",
+      "review_questions": [
+        "是否以奖品、资料、解锁或抽奖资格交换指定互动？",
+        "是否设置强制分享/关注条件，或用诅咒、道德绑架胁迫？本平台条文是否覆盖该行为？"
+      ],
+      "not_applicable_examples": [
+        "无奖励、强制或胁迫的相关话题讨论邀请；仍需查看完整语境。"
+      ]
+    },
+    {
+      "id": "DY-CONTENT-RIGHTS",
+      "title": "引用、转载与素材使用须有合法权利基础",
+      "platforms": [
+        "douyin"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "DY-COMMUNITY"
+      ],
+      "section": "抖音七、25",
+      "summary": "检查外部文字、图片、音乐、视频等是否有授权或其他合法使用依据，是否冒用原创；来源署名和网页可访问均不等于授权，权利依据未提供时标待补证。",
+      "review_questions": [
+        "外部素材来源与使用范围能否定位？",
+        "有无覆盖本用途的授权、许可或其他合法使用依据；能否确认必要限制？"
+      ],
+      "not_applicable_examples": [
+        "全部为本人原创且未涉及他人素材；具备适用范围内的有效授权可作为已核依据。"
+      ]
+    },
+    {
+      "id": "VC-CONTENT-RIGHTS",
+      "title": "引用、转载与素材使用须有合法权利基础",
+      "platforms": [
+        "wechat_channels"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-CHANNELS"
+      ],
+      "section": "视频号5.3.1",
+      "summary": "检查外部文字、图片、音乐、视频等是否有授权或其他合法使用依据，是否冒用原创；来源署名和网页可访问均不等于授权，权利依据未提供时标待补证。",
+      "review_questions": [
+        "外部素材来源与使用范围能否定位？",
+        "有无覆盖本用途的授权、许可或其他合法使用依据；能否确认必要限制？"
+      ],
+      "not_applicable_examples": [
+        "全部为本人原创且未涉及他人素材；具备适用范围内的有效授权可作为已核依据。"
+      ]
+    },
+    {
+      "id": "MP-CONTENT-RIGHTS",
+      "title": "引用、转载与素材使用须有合法权利基础",
+      "platforms": [
+        "wechat_mp"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-MP"
+      ],
+      "section": "公众号三、4.1.2",
+      "summary": "检查外部文字、图片、音乐、视频等是否有授权或其他合法使用依据，是否冒用原创；来源署名和网页可访问均不等于授权，权利依据未提供时标待补证。",
+      "review_questions": [
+        "外部素材来源与使用范围能否定位？",
+        "有无覆盖本用途的授权、许可或其他合法使用依据；能否确认必要限制？"
+      ],
+      "not_applicable_examples": [
+        "全部为本人原创且未涉及他人素材；具备适用范围内的有效授权可作为已核依据。"
+      ]
+    },
+    {
+      "id": "DY-COMMERCIAL-SOLICITATION",
+      "title": "抖音商业招揽与过度营销须核查许可及上下文",
+      "platforms": [
+        "douyin"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "DY-COMMUNITY"
+      ],
+      "section": "分则一、5(1)违规或违法交易",
+      "summary": "核查是否未经平台许可散布商业广告、招揽或过度营销/垃圾信息。scenario=ordinary 不能覆盖实际招揽行为；普通产品介绍、URL、外国工具名或教学演示均须结合目的判断。",
+      "review_questions": [
+        "是否在招揽交易或批量/过度推广，实际场景与输入分类是否一致？",
+        "是否有平台许可或适用发布能力的证据？仅提到网址是否确实构成商业招揽？"
+      ],
+      "not_applicable_examples": [
+        "无商业招揽的技术教学中引用官方文档 URL；不能仅凭 URL 判断违规。"
+      ]
+    },
+    {
+      "id": "CHANNELS-SYNTHETIC-FICTION-LABEL",
+      "title": "视频号非真实合成音视频及虚构演绎应显著标识",
+      "platforms": [
+        "wechat_channels"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-CHANNELS"
+      ],
+      "section": "6.4",
+      "summary": "针对新技术生成/合成的非真实音视频及剧情演绎虚构内容，核查显著标识以避免混淆；与通用 AI 声明规则分别核查，未提供最终视听材料时不声称已完成。",
+      "review_questions": [
+        "内容是否为非真实合成音视频，或以演绎方式发布虚构内容？",
+        "显著标识的实际位置、呈现方式能否从已提供材料核实？"
+      ],
+      "not_applicable_examples": [
+        "真实拍摄且无虚构演绎的记录；仅涉及普通文字材料时，本条视听标识检查可写不适用并说明理由。"
+      ]
+    },
+    {
+      "id": "XHS-CONTACT",
+      "title": "私域联系方式与暗示索取",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-FLOW"
+      ],
+      "section": "第一、二条，3.1、3.2(1)(3)(5)",
+      "summary": "核对引导查看、加人、提供或交换联系方式的目的，含截图、口令、二维码、主页签名、其他账号。所有用户适用。",
+      "review_questions": [
+        "说完“资料在主页”后，实际让观众到哪里、提交什么？"
+      ],
+      "not_applicable_examples": [
+        "真实演示软件的联系人功能，没有引导建立站外联系。"
+      ]
+    },
+    {
+      "id": "XHS-EXTERNAL",
+      "title": "引导站外浏览或咨询",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-FLOW"
+      ],
+      "section": "第一、二条，3.2(2)(5)",
+      "summary": "核查是否引导用户到第三方网站或客户端进行非平台经营场景的浏览、咨询或推广。没有收费也要查。",
+      "review_questions": [
+        "是介绍工具界面、给出处，还是招揽观众去站外注册、咨询或领资料？"
+      ],
+      "not_applicable_examples": [
+        "仅讲产品名称或说明测试所用软件，无跳转邀请。"
+      ]
+    },
+    {
+      "id": "XHS-TRADE",
+      "title": "跨位置导流与部分站外交易",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-FLOW"
+      ],
+      "section": "第二条，3.1、3.2(4)、3.3",
+      "summary": "串读口播、置顶、评论、收藏、群聊、主页及私信，看是否利用多账号或多步骤引向站外付定金、尾款、续费或下单。",
+      "review_questions": [
+        "互动只是讨论，还是私下成交的第一步？未提供后续不得假设已成交。"
+      ],
+      "not_applicable_examples": [
+        "回复站内操作问题，未引向外部交易。"
+      ]
+    },
+    {
+      "id": "XHS-EXPERIENCE",
+      "title": "工具实测和真实体验",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-COMMUNITY"
+      ],
+      "section": "4.1.4",
+      "summary": "规范不鼓励无关植入、未体验却分享使用感受、过度照搬商家话术。区分演示、转述、亲测和效果证明。",
+      "review_questions": [
+        "“实测”具体跑了什么？只有产品介绍时能否明确归因给厂商？"
+      ],
+      "not_applicable_examples": [
+        "清楚注明仅解读说明文档，没有冒充实测。"
+      ]
+    },
+    {
+      "id": "XHS-PERSONA",
+      "title": "收入、人设与案例真实性",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-COVENANT"
+      ],
+      "section": "真诚分享·虚假人设、炫耀消费",
+      "summary": "审查伪造学历、收入、经历和假摆拍。核对流水与利润、单笔与稳定收入、模拟与真实订单，避免用个案包装普遍结果。",
+      "review_questions": [
+        "案例是谁的，数字是实收、营收还是假设？"
+      ],
+      "not_applicable_examples": [
+        "明示假设的成本计算，不冒充本人收益。"
+      ]
+    },
+    {
+      "id": "XHS-HOOK",
+      "title": "标题封面与口播兑现",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-COMMUNITY",
+        "XHS-COVENANT"
+      ],
+      "section": "4.1.3、真诚分享·标题封面",
+      "summary": "核查夸张猎奇、图文不符。开场和结尾可辅助判断实际承诺，口播本身不能当作未提供的标题。",
+      "review_questions": [
+        "“全免费”是否只含试用额度，“一键”是否省略付费、人工或配置步骤？"
+      ],
+      "not_applicable_examples": [
+        "有真实演示支撑的反问，未暗示不存在的结果。"
+      ]
+    },
+    {
+      "id": "XHS-CLAIM",
+      "title": "产品能力、价格与营销数据",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-COVENANT",
+        "XHS-COMMUNITY"
+      ],
+      "section": "有序经营·产品服务功效，3.1.2",
+      "summary": "经营推广应可证明，核查捏造功能、伪造销量与评价、价格欺诈、夸大效果。",
+      "review_questions": [
+        "版本、测试样本、耗时基线、限制与费用是什么？"
+      ],
+      "not_applicable_examples": [
+        "只讲自己遇到的一次失败，无商品推广。"
+      ]
+    },
+    {
+      "id": "XHS-IDENTITY",
+      "title": "经营身份与伪装素人",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-COVENANT"
+      ],
+      "section": "有序经营·经营身份、不当营销",
+      "summary": "经营者应透明说明商家、品牌、买手等身份。检查自售课程冒充路人推荐、编造口碑。身份认证倡议不推成所有人强制认证。",
+      "review_questions": [
+        "是否为自己的产品、返佣或合作？“纯分享”是否与实际身份矛盾？"
+      ],
+      "not_applicable_examples": [
+        "未见合作信息，不能凭夸赞推断收钱。"
+      ]
+    },
+    {
+      "id": "XHS-REVIEW",
+      "title": "干预评价与广告骚扰",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-COVENANT"
+      ],
+      "section": "有序经营·评价、营销骚扰",
+      "summary": "审查利益换好评、胁迫删差评、招募伪口碑、滥用私信或评论群发广告。不能凭“评论”二字判违规。",
+      "review_questions": [
+        "奖励针对好评还是平等讨论？有无骚扰或虚假口碑？"
+      ],
+      "not_applicable_examples": [
+        "邀请用户说出真实踩坑经历。"
+      ]
+    },
+    {
+      "id": "XHS-AI-REALITY",
+      "title": "合成演示、克隆声音与假实录",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-USER"
+      ],
+      "section": "5.2",
+      "summary": "不得将合成内容冒充真实，发布技术制作的非真实信息应显著标识，禁止恶意删除、篡改、伪造、隐匿AI标识。",
+      "review_questions": [
+        "“真实客户录音”是否实为合成？需要核对原素材、授权和发布标识吗？"
+      ],
+      "not_applicable_examples": [
+        "真人解释AI新闻，没有使用合成素材。"
+      ]
+    },
+    {
+      "id": "XHS-AI-ASSIST",
+      "title": "AI辅助说明建议",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-COVENANT"
+      ],
+      "section": "真诚分享·AI辅助工具",
+      "summary": "公约建议说明生成、润色、优化或灵感辅助。单独按倡议列编辑提醒，不据此认定违规。实际发布生成合成内容另查法定声明。",
+      "review_questions": [
+        "哪些部分进入成片？能否如实说清参与程度？"
+      ],
+      "not_applicable_examples": [
+        "只提AI产品名，无使用证据。"
+      ]
+    },
+    {
+      "id": "XHS-FACT",
+      "title": "传言、虚假新闻与科学依据",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-USER",
+        "XHS-COMMUNITY"
+      ],
+      "section": "5.1(10)、4.2",
+      "summary": "核对未经证实的产品停服、政策消息、公众人物传言与已辟谣的科学结论。缺证列待核。",
+      "review_questions": [
+        "原公告何时发布？灰度功能是否被说成全量上线？"
+      ],
+      "not_applicable_examples": [
+        "明确说明个人预测并未冒充已发生事实。"
+      ]
+    },
+    {
+      "id": "XHS-RIGHTS",
+      "title": "转载、搬运与保密材料",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-COMMUNITY",
+        "XHS-COVENANT"
+      ],
+      "section": "5.2、真诚分享·原创",
+      "summary": "检查复述、复制他人脚本、录屏、配音及泄露商业秘密。转载核对同意和出处，授权范围另查。",
+      "review_questions": [
+        "素材能否用于本次账号、剪辑和商业用途？"
+      ],
+      "not_applicable_examples": [
+        "原创演示且无他人受保护素材。"
+      ]
+    },
+    {
+      "id": "XHS-PRIVACY",
+      "title": "冒用身份和客户隐私",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-USER",
+        "XHS-COMMUNITY"
+      ],
+      "section": "5.1(7)、5.1.1—5.1.3",
+      "summary": "检查冒充他人、披露可识别私人资料、虚假言论贬损他人。姓名打码后仍核查上下文能否定位。",
+      "review_questions": [
+        "讲客户故事时有无授权或可识别线索？"
+      ],
+      "not_applicable_examples": [
+        "虚构示例且不指向真人。"
+      ]
+    },
+    {
+      "id": "XHS-HARASS",
+      "title": "攻击、引战与网暴",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-COVENANT",
+        "XHS-COMMUNITY"
+      ],
+      "section": "友好互动、4.1.1",
+      "summary": "检查人肉搜索、煽动围攻、恶意举报和针对身份的歧视，区分产品评价与人身指控。",
+      "review_questions": [
+        "“去他评论区”后要求做什么？"
+      ],
+      "not_applicable_examples": [
+        "有事实支持的功能对比，不攻击个人。"
+      ]
+    },
+    {
+      "id": "XHS-QUALIFICATION",
+      "title": "医疗、投资和购房指导",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-COVENANT"
+      ],
+      "section": "真诚分享·职业资质",
+      "summary": "核查有无相关职业资质及是否构成具体指导。资质未给出先补证，不把行业介绍当诊疗或荐股。",
+      "review_questions": [
+        "是否直接教观众依据AI回答决定就医、投资或购房？"
+      ],
+      "not_applicable_examples": [
+        "只介绍整理公开资料的方法，不给具体决策指令。"
+      ]
+    },
+    {
+      "id": "XHS-AUTOMATION",
+      "title": "批量发布与虚假互动",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-COMMUNITY"
+      ],
+      "section": "4.4.1—4.4.6",
+      "summary": "区分写稿辅助与在平台批量注册、高频机器发布、模拟互动或刷量。讲解风险不等于实施作弊。",
+      "review_questions": [
+        "教程最终是生成草稿，还是实际控制账号发布、刷赞？"
+      ],
+      "not_applicable_examples": [
+        "批量整理本地素材，人工逐篇创作。"
+      ]
+    },
+    {
+      "id": "XHS-RESTRICTED",
+      "title": "违禁工具、欺诈和高风险销售",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-COMMUNITY"
+      ],
+      "section": "2.3、3.1.3",
+      "summary": "核查是否传播违禁工具、外挂、翻墙软件、赌博交易、虚假中奖、非法活动或高风险商品销售信息。",
+      "review_questions": [
+        "实际教什么、提供什么？结合上下文辨别风险提醒与推广。"
+      ],
+      "not_applicable_examples": [
+        "提及境外AI名称，未提供违禁工具。"
+      ]
+    },
+    {
+      "id": "XHS-MINORS",
+      "title": "未成年人保护与模仿危险",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-COMMUNITY"
+      ],
+      "section": "2.2、4.3",
+      "summary": "检查公开学生隐私、欺凌、绕过未成年人保护、鼓动模仿危险行为。",
+      "review_questions": [
+        "学校、班级、照片与姓名能否共同定位学生？"
+      ],
+      "not_applicable_examples": [
+        "完全虚构且不可识别的教学案例。"
+      ]
+    },
+    {
+      "id": "XHS-SAFETY",
+      "title": "违法有害与色情低俗内容",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-USER",
+        "XHS-COMMUNITY"
+      ],
+      "section": "5.1、2.1、2.4",
+      "summary": "核查谣言、仇恨、恐怖暴力、赌博、传授犯罪方法、色情挑逗与恶意偷拍。定位具体子项，勿以题材代替判定。",
+      "review_questions": [
+        "是正常科普、批评，还是具体宣传、教唆或低俗引诱？"
+      ],
+      "not_applicable_examples": [
+        "仅介绍保护隐私的方法。"
+      ]
+    },
+    {
+      "id": "DY-AI",
+      "title": "合成视听与容易混淆的信息",
+      "platforms": [
+        "douyin"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "DY-USER-AGREEMENT"
+      ],
+      "section": "4.5",
+      "summary": "核对非真实合成音视频及可能引起误认的内容是否显著标识，检查冒名侵权及散播谣言。",
+      "review_questions": [
+        "AI数字人、模拟采访是否被说成真人实录？"
+      ],
+      "not_applicable_examples": [
+        "单纯讨论AI。"
+      ]
+    },
+    {
+      "id": "DY-FLOW",
+      "title": "恶意导流与违规外链",
+      "platforms": [
+        "douyin"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "DY-COMMUNITY"
+      ],
+      "section": "34",
+      "summary": "核对危险跳转、骗取信息、未经许可的商业活动链接、二维码以及具有导流性质的第三方账号和水印。",
+      "review_questions": [
+        "落点、商业目的和许可是什么？"
+      ],
+      "not_applicable_examples": [
+        "只是提到产品，未引导访问。"
+      ]
+    },
+    {
+      "id": "DY-ENGAGEMENT",
+      "title": "强制互动解锁内容",
+      "platforms": [
+        "douyin"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "DY-COMMUNITY"
+      ],
+      "section": "35(2)",
+      "summary": "核查要求先互动才能看到承诺的内容、虚假福利骗互动、买卖指标及刷量教学。",
+      "review_questions": [
+        "是“必须点赞才发”，还是无条件分享后邀请提问？"
+      ],
+      "not_applicable_examples": [
+        "无奖励的自愿讨论。"
+      ]
+    },
+    {
+      "id": "DY-EARNINGS",
+      "title": "虚假收益和快速致富",
+      "platforms": [
+        "douyin"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "DY-COMMUNITY"
+      ],
+      "section": "35(1)",
+      "summary": "核查虚构人设、隐瞒条件、夸大收益引流、快速致富与兼职诈骗话术。",
+      "review_questions": [
+        "有无成本、前提、风险，被许诺的结果能否证实？"
+      ],
+      "not_applicable_examples": [
+        "真实披露单笔成本与亏损，不推广致富方案。"
+      ]
+    },
+    {
+      "id": "DY-PRODUCT",
+      "title": "功能宣传与专业服务",
+      "platforms": [
+        "douyin"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "DY-COMMUNITY"
+      ],
+      "section": "33",
+      "summary": "核查商业宣传中误导性功能、销量、用户评价、不当炒作、违禁交易及医疗金融资质与认证。",
+      "review_questions": [
+        "有无合理依据、准入证据或误导性对比？"
+      ],
+      "not_applicable_examples": [
+        "无推销的技术交流。"
+      ]
+    },
+    {
+      "id": "DY-FACT",
+      "title": "不实信息与摆拍人设",
+      "platforms": [
+        "douyin"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "DY-COMMUNITY"
+      ],
+      "section": "21、23(3)、35(1)",
+      "summary": "审查编造热点、断章取义、技术造假、欺骗性演绎骗关注。",
+      "review_questions": [
+        "内容是核实的新闻、演示，还是营造的假经历？"
+      ],
+      "not_applicable_examples": [
+        "清楚说明模拟且无其他误导。"
+      ]
+    },
+    {
+      "id": "DY-SPAM",
+      "title": "批量操作与垃圾信息",
+      "platforms": [
+        "douyin"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "DY-COMMUNITY"
+      ],
+      "section": "32",
+      "summary": "查未经许可自动化发帖、评论、私信、异常频率、诱饵式重复跳转。",
+      "review_questions": [
+        "脚本作用在本地还是平台，是否经许可？"
+      ],
+      "not_applicable_examples": [
+        "本地批量剪片。"
+      ]
+    },
+    {
+      "id": "DY-PRIVACY",
+      "title": "人肉、隐私、攻击及歧视",
+      "platforms": [
+        "douyin"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "DY-COMMUNITY"
+      ],
+      "section": "10、13、16",
+      "summary": "检查曝光联系资料、网暴号召、身份攻击和仇恨。",
+      "review_questions": [
+        "是否可定位当事人、鼓动围攻？"
+      ],
+      "not_applicable_examples": [
+        "对工具性能的有据批评。"
+      ]
+    },
+    {
+      "id": "DY-YOUTH",
+      "title": "未成年人和危险模仿",
+      "platforms": [
+        "douyin"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "DY-COMMUNITY"
+      ],
+      "section": "12、28—31",
+      "summary": "涉及未成年人检查隐私、拍摄同意、诱导消费、不良模仿和必要提示。危险行为要判断本身是否禁止。",
+      "review_questions": [
+        "是否引导儿童模仿、有无保护？"
+      ],
+      "not_applicable_examples": [
+        "仅演示备课工具，无学生信息。"
+      ]
+    },
+    {
+      "id": "VC-FACT",
+      "title": "伪造引语、伪科学与过时新闻",
+      "platforms": [
+        "wechat_channels"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-CHANNELS"
+      ],
+      "section": "5.4、5.13、5.14.3—4",
+      "summary": "核查捏造事实、拼接名人背书、过时事件冒充最新及伪科学。",
+      "review_questions": [
+        "是否有原始发言和日期，是否隐去重要条件？"
+      ],
+      "not_applicable_examples": [
+        "明确的历史回顾。"
+      ]
+    },
+    {
+      "id": "VC-CONTEXT",
+      "title": "隐藏关键条件与音画不符",
+      "platforms": [
+        "wechat_channels"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-CHANNELS"
+      ],
+      "section": "5.11",
+      "summary": "核对诱惑性描述、刻意隐藏关键信息、无关链接和配音画面错配。",
+      "review_questions": [
+        "口播承诺与字幕、链接、画面能否互证？"
+      ],
+      "not_applicable_examples": [
+        "只有文字时音画一致性留作未查。"
+      ]
+    },
+    {
+      "id": "VC-PROMO",
+      "title": "广告识别、过度营销与口令",
+      "platforms": [
+        "wechat_channels"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-CHANNELS"
+      ],
+      "section": "4.6.4、4.8.1—2",
+      "summary": "核对虚假广告、骚扰式推广以及带识别功能的第三方特殊码或口令。",
+      "review_questions": [
+        "是否存在口令引导、诱骗收集信息或干扰用户？"
+      ],
+      "not_applicable_examples": [
+        "普通产品名，未传播特殊码。"
+      ]
+    },
+    {
+      "id": "VC-FINANCE",
+      "title": "非法营销、荐股与欺诈",
+      "platforms": [
+        "wechat_channels"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-CHANNELS"
+      ],
+      "section": "4.6.1—2、4.11",
+      "summary": "核查禁限售商品服务、无许可投资咨询、借财经分享引流和欺骗性收费。",
+      "review_questions": [
+        "是否以投资技巧招揽用户或给出具体推荐？"
+      ],
+      "not_applicable_examples": [
+        "一般消费记账演示。"
+      ]
+    },
+    {
+      "id": "VC-HEALTH",
+      "title": "医疗科普与联系方式",
+      "platforms": [
+        "wechat_channels"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-CHANNELS"
+      ],
+      "section": "5.15—5.20",
+      "summary": "核对诊疗错误、单例夸大、片面疗效、医疗营销和未经许可导向个人联系方式。限医疗场景。",
+      "review_questions": [
+        "是医学指导、医疗获客还是一般工具介绍？"
+      ],
+      "not_applicable_examples": [
+        "一般办公工具教程，不套用医疗引流条款。"
+      ]
+    },
+    {
+      "id": "VC-RIGHTS",
+      "title": "冒名、隐私及商业秘密",
+      "platforms": [
+        "wechat_channels"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-CHANNELS"
+      ],
+      "section": "4.9—4.10、5.3.2—4、5.7",
+      "summary": "核查冒充身份、攻击、未经授权披露联系方式或企业机密，注意学生隐私。",
+      "review_questions": [
+        "录音、私聊和学生案例能否识别当事人？"
+      ],
+      "not_applicable_examples": [
+        "无真实个人信息的自建样例。"
+      ]
+    },
+    {
+      "id": "VC-QUALITY",
+      "title": "卖惨、同质化和拼凑",
+      "platforms": [
+        "wechat_channels"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-CHANNELS"
+      ],
+      "section": "5.10、5.12、5.14",
+      "summary": "核对虚构卖惨、批量编造相似内容、简单拼接。仅一篇稿不能证明批量或画面质量。",
+      "review_questions": [
+        "是否有多条样本或成片支持判断？"
+      ],
+      "not_applicable_examples": [
+        "系列讲解同一工具的不同功能。"
+      ]
+    },
+    {
+      "id": "VC-FAKE",
+      "title": "刷量及恶意对抗",
+      "platforms": [
+        "wechat_channels"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-CHANNELS"
+      ],
+      "section": "4.5、4.7",
+      "summary": "核查非正常方式制造关注、播放、点赞及技术绕审。",
+      "review_questions": [
+        "操作目的和实际执行对象是什么？"
+      ],
+      "not_applicable_examples": [
+        "合规数据统计。"
+      ]
+    },
+    {
+      "id": "MP-ORIGINAL",
+      "title": "原创声明资格",
+      "platforms": [
+        "wechat_mp"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-MP"
+      ],
+      "section": "三、3.6",
+      "summary": "区分可转载和可标原创。核查大篇幅引用、营销文章、剪拼视频、非独家授权等不同媒介条件。",
+      "review_questions": [
+        "是否计划勾选原创？主要内容来自谁？"
+      ],
+      "not_applicable_examples": [
+        "未使用原创声明，权利另审。"
+      ]
+    },
+    {
+      "id": "MP-DOWNLOAD",
+      "title": "软件下载推广与账号身份",
+      "platforms": [
+        "wechat_mp"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-MP"
+      ],
+      "section": "三、4.8.2—3",
+      "summary": "核查与公示身份无关的商品推广及未经腾讯许可引导下载软件的营销广告。",
+      "review_questions": [
+        "实际是否推广，下载引导和许可为何？"
+      ],
+      "not_applicable_examples": [
+        "无推广目的的操作讲解。"
+      ]
+    },
+    {
+      "id": "MP-FRAUD",
+      "title": "分销、网赚欺诈及虚假数据",
+      "platforms": [
+        "wechat_mp"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-MP"
+      ],
+      "section": "三、3.11、3.12",
+      "summary": "核查按下线获利、虚构收益骗钱或诱导关注、伪造阅读与评价。",
+      "review_questions": [
+        "收益如何产生、宣传依据和收费路径是什么？"
+      ],
+      "not_applicable_examples": [
+        "一般成本核算。"
+      ]
+    },
+    {
+      "id": "MP-PRIVACY",
+      "title": "隐私、商业秘密与谣言",
+      "platforms": [
+        "wechat_mp"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-MP"
+      ],
+      "section": "三、4.1.2、4.9",
+      "summary": "核对未经授权披露资料、损害他人或企业的虚假信息和造谣。",
+      "review_questions": [
+        "材料可否公开，事实是否有原始出处？"
+      ],
+      "not_applicable_examples": [
+        "虚构演示且无法定位真人。"
+      ]
+    },
+    {
+      "id": "MP-SPAM",
+      "title": "违法广告和营销骚扰",
+      "platforms": [
+        "wechat_mp"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "WX-MP"
+      ],
+      "section": "三、4.8.1、4.10",
+      "summary": "检查违法商品推广及导致骚扰的过度营销。",
+      "review_questions": [
+        "实际内容、发送方式和频率能否证明骚扰？"
+      ],
+      "not_applicable_examples": [
+        "单次正常回复咨询。"
+      ]
+    },
+    {
+      "id": "NET-ILLEGAL",
+      "title": "违法信息与他人权益",
+      "platforms": [
+        "*"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "NET-ECO"
+      ],
+      "section": "第六条",
+      "summary": "按具体项核对国家安全、英烈名誉、恐怖极端、民族仇恨、邪教、扰乱秩序的谣言、淫秽赌博暴力、教唆犯罪、侮辱诽谤和隐私。",
+      "review_questions": [
+        "具体行为符合哪一项，是否仅为中性引用？"
+      ],
+      "not_applicable_examples": [
+        "防骗提示未扩散操作或隐私。"
+      ]
+    },
+    {
+      "id": "NET-HARM",
+      "title": "防范不良信息",
+      "platforms": [
+        "*"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "NET-ECO"
+      ],
+      "section": "第七条",
+      "summary": "核查夸张且严重不符的标题、炒作丑闻、不当评灾、色情暗示、血腥、歧视、低俗及未成年人模仿风险。区分防范义务与第六条。",
+      "review_questions": [
+        "语境是否会引发歧视或危险模仿？"
+      ],
+      "not_applicable_examples": [
+        "无不良引导的真实记录。"
+      ]
+    },
+    {
+      "id": "AD-SHOPPING",
+      "title": "测评带购买方式的广告",
+      "platforms": [
+        "*"
+      ],
+      "scenarios": [
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "AD-GUIDE",
+        "CN-ONLINE-AD"
+      ],
+      "section": "十（二）；互联网广告管理办法第九条",
+      "summary": "知识介绍、经验或测评形式推销且附购物链接等购买方式的互联网广告，核对显著标明广告。禁止广告不能靠加标签解决。",
+      "review_questions": [
+        "是否构成广告、附购买方式、最终显著标明？"
+      ],
+      "not_applicable_examples": [
+        "纯说明文档链接，无推销行为。"
+      ]
+    },
+    {
+      "id": "AD-ENDORSE",
+      "title": "代言人实际体验",
+      "platforms": [
+        "*"
+      ],
+      "scenarios": [
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "CN-AD-LAW"
+      ],
+      "section": "第三十八条",
+      "summary": "先确认代言人身份。推荐证明应有事实依据，不得为未使用的商品、未接受的服务代言。",
+      "review_questions": [
+        "谁在以何种身份推荐，是否实际使用？"
+      ],
+      "not_applicable_examples": [
+        "普通用户非代言的产品讨论。"
+      ]
+    },
+    {
+      "id": "AD-INVEST",
+      "title": "投资回报承诺",
+      "platforms": [
+        "*"
+      ],
+      "scenarios": [
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "CN-AD-LAW"
+      ],
+      "section": "第二十五条",
+      "summary": "限招商等有投资回报预期的广告，查风险提示、保本保收益或无风险保证及法定例外。",
+      "review_questions": [
+        "是否招揽投资，而非单纯讲节省工时？"
+      ],
+      "not_applicable_examples": [
+        "工具操作教程。"
+      ]
+    },
+    {
+      "id": "AD-MEDICAL",
+      "title": "普通商品宣传治疗功能",
+      "platforms": [
+        "*"
+      ],
+      "scenarios": [
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "CN-AD-LAW"
+      ],
+      "section": "第十七条",
+      "summary": "非医疗、药品、医疗器械广告核查疾病治疗功能及使其与医药器械混淆的表述。",
+      "review_questions": [
+        "有没有把工具说成能治病？"
+      ],
+      "not_applicable_examples": [
+        "仅介绍日程提醒。"
+      ]
+    },
+    {
+      "id": "BILI-PROMOTION",
+      "platforms": [
+        "bilibili"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "BILI-PROMO"
+      ],
+      "section": "重点行为、示例1—3",
+      "title": "推广与引导交易",
+      "summary": "核查第三方消费、添加联系方式、口令或网址营销及平台合规商业渠道。",
+      "review_questions": [
+        "观众被引到哪里，是否用于招揽成交？"
+      ],
+      "not_applicable_examples": [
+        "普通教程引用文档，不据域名直接定性。"
+      ]
+    },
+    {
+      "id": "BILI-DECLARATION",
+      "platforms": [
+        "bilibili"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "BILI-LABEL",
+        "BILI-AI"
+      ],
+      "section": "投稿声明与专项第一部分",
+      "title": "投稿标识与实际使用",
+      "summary": "逐项核实生成画面、声音等用途与投稿声明，避免恶意隐藏已有标识。",
+      "review_questions": [
+        "有无实际投稿设置证据？"
+      ],
+      "not_applicable_examples": [
+        "单纯讨论模型功能。"
+      ]
+    },
+    {
+      "id": "BILI-MISUSE",
+      "platforms": [
+        "bilibili"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "BILI-AI"
+      ],
+      "section": "第二部分",
+      "title": "违规工具引流与冒名误导",
+      "summary": "核查是否传播已确认违规的产品教程，或用配音换脸冒名、制造虚假新闻。专项时点与实际产品状态需要补核。",
+      "review_questions": [
+        "有无违规产品的具体依据，是否让观众误信真人发言？"
+      ],
+      "not_applicable_examples": [
+        "合法演示且未误导。"
+      ]
+    },
+    {
+      "id": "BILI-TYPE",
+      "platforms": [
+        "bilibili"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "BILI-ORIGINAL"
+      ],
+      "section": "投稿类型错误1—5",
+      "title": "自制与转载",
+      "summary": "核实创作贡献、版权方授权及申报类型。单纯录制、简单增删、镜像、补帧等不能证明原创。",
+      "review_questions": [
+        "录的是自己的教学操作还是他人作品？"
+      ],
+      "not_applicable_examples": [
+        "没有发布类型资料时不推断虚假申报。"
+      ]
+    },
+    {
+      "id": "BILI-COURSE",
+      "platforms": [
+        "bilibili"
+      ],
+      "scenarios": [
+        "course"
+      ],
+      "status": "active",
+      "source_ids": [
+        "BILI-CLASS"
+      ],
+      "section": "二、基础规则2、3、10",
+      "title": "课堂导流与学习保证",
+      "summary": "仅审B站课堂课程，核查第三方导流、私信购买、学习效果保证等。",
+      "review_questions": [
+        "是否确实用于付费课堂？"
+      ],
+      "not_applicable_examples": [
+        "普通免费教程不套用课堂规范。"
+      ]
+    },
+    {
+      "id": "XHS-BOOST-CTA",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "boost"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-ADS"
+      ],
+      "section": "3.6",
+      "title": "聚光投放的互动诱导",
+      "summary": "限聚光物料。核查虚假按钮、用实物或学习资料换评论点赞。",
+      "review_questions": [
+        "投放入口确为聚光吗？评论送模板是领取条件吗？"
+      ],
+      "not_applicable_examples": [
+        "普通社区笔记不引用此条。"
+      ]
+    },
+    {
+      "id": "XHS-BOOST-CLAIM",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "boost"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-ADS"
+      ],
+      "section": "1.6、2.1、2.15",
+      "title": "聚光投放的效果承诺与对比",
+      "summary": "限聚光物料。检查借热点推广、培训高薪保证及虚假夸大前后对比。",
+      "review_questions": [
+        "有没有去掉限制条件或故意选择失实对照？"
+      ],
+      "not_applicable_examples": [
+        "一般经验分享不套用聚光投放标准。"
+      ]
+    },
+    {
+      "id": "XHS-COORDINATION",
+      "platforms": [
+        "xiaohongshu"
+      ],
+      "scenarios": [
+        "ordinary",
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "XHS-COVENANT",
+        "XHS-COMMUNITY"
+      ],
+      "section": "有序经营·不当营销，4.4.3—4.4.5",
+      "title": "伪装求助和协同造势",
+      "summary": "检查假扮消费者自问自答、多账号接力造口碑、虚假评价及机器铺量。相似文案或多人推荐本身不足以证明串通。",
+      "review_questions": [
+        "哪些评论有商家关系或操纵证据？"
+      ],
+      "not_applicable_examples": [
+        "真实用户独立表达。"
+      ]
+    },
+    {
+      "id": "AD-CLICK",
+      "platforms": [
+        "*"
+      ],
+      "scenarios": [
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "CN-ONLINE-AD"
+      ],
+      "section": "第十一条",
+      "title": "虚假按钮与奖励",
+      "summary": "互联网广告不得用假系统通知、播放或返回按钮、虚假福利诱骗点击。",
+      "review_questions": [
+        "是否误导用户把广告当作系统界面？"
+      ],
+      "not_applicable_examples": [
+        "真实软件界面教学。"
+      ]
+    },
+    {
+      "id": "AD-HEALTH",
+      "platforms": [
+        "*"
+      ],
+      "scenarios": [
+        "commercial",
+        "commerce",
+        "boost",
+        "course",
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "CN-ONLINE-AD"
+      ],
+      "section": "第八条",
+      "title": "健康科普变相广告",
+      "summary": "核查健康、养生知识是否变相推广医药器械、保健食品等，以及同页相关经营者信息。",
+      "review_questions": [
+        "是否夹带关联商家联系方式或购买方式？"
+      ],
+      "not_applicable_examples": [
+        "无商业指向的一般分享。"
+      ]
+    },
+    {
+      "id": "AD-LIVE",
+      "platforms": [
+        "*"
+      ],
+      "scenarios": [
+        "live"
+      ],
+      "status": "active",
+      "source_ids": [
+        "CN-ONLINE-AD"
+      ],
+      "section": "第十九条",
+      "title": "直播推销主体",
+      "summary": "仅针对构成广告的直播，按销售者、直播间运营者及营销人员实际角色核对责任和推荐证明。",
+      "review_questions": [
+        "谁提供产品，谁以个人名义作证明？"
+      ],
+      "not_applicable_examples": [
+        "无广告性质的技术直播。"
+      ]
+    }
+  ]
+}
