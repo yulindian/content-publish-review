@@ -11,11 +11,12 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from context_checks import preferences, validate_media, context_leads
+import account_checks
 from workflow import MODES, stage_results, template
 
-VERSION = '2.1.0'
+VERSION = '2.2.0'
 PLATFORMS = ('xiaohongshu', 'douyin', 'wechat_channels', 'wechat_mp', 'bilibili')
-KINDS = ('title', 'body', 'caption', 'script', 'subtitle', 'cover_text',
+KINDS = ('title', 'body', 'caption', 'tags', 'script', 'subtitle', 'cover_text',
          'visual_observation', 'audio_transcript', 'pinned_comment')
 SCENARIOS = ('ordinary', 'commercial', 'commerce', 'boost', 'course', 'live')
 ENTRIES = ('unspecified', 'app', 'web', 'xhs_minitool_api', 'douyin_create_api')
@@ -228,7 +229,7 @@ def mechanical_scan(inp):
     return leads
 
 
-def prepare_bundle(data, rules, sources, rules_version='local', max_source_age_days=30):
+def prepare_bundle(data, rules, sources, rules_version='local', max_source_age_days=30, *, account=None):
     if type(max_source_age_days) is not int or max_source_age_days < 1:
         raise ValueError('来源复核周期必须为正整数天数')
     inp = normalize_input(data)
@@ -249,6 +250,12 @@ def prepare_bundle(data, rules, sources, rules_version='local', max_source_age_d
          'checklist': [l.split('|')[1].strip() for l in
                        (Path(__file__).resolve().parents[1]/'references/checklist.md').read_text(encoding='utf8').splitlines()
                        if l.startswith('| C')]}
+    if account is not None:
+        rows = account_checks.select_rules(account, inp, PLATFORMS, SCENARIOS)
+        if rows:
+            b['account'] = dict(config_sha256=canonical_hash(rows),
+                                platforms=sorted({p for row in rows for p in row['platforms']}),
+                                leads=account_checks.scan(rows, inp['materials']))
     b['bundle_sha256'] = bundle_digest(b)
     return b
 
@@ -260,6 +267,7 @@ def review_template(bundle):
     if 'workflow' in bundle and not media:
         unchecked = []
     return {**({'workflow_checks': template(bundle['workflow']['mode'])} if 'workflow' in bundle else {}),
+            **({'account_checks': account_checks.check_template(bundle)} if 'account' in bundle else {}),
             'schema_version': '1.0', 'input_sha256': bundle['input_sha256'],
             'bundle_sha256': bundle['bundle_sha256'], 'reviewer': '待填写实际审阅者',
             'reviewed_at': date.today().isoformat(), 'analysis_complete': False,
@@ -273,7 +281,7 @@ def validate_analysis(bundle, a):
     if canonical_hash(bundle['input']) != bundle.get('input_sha256') or bundle_digest(bundle) != bundle.get('bundle_sha256'):
         raise ValueError('待审包内容或规则已变，请重新prepare并审阅')
     allowed = {'schema_version', 'input_sha256', 'bundle_sha256', 'reviewer', 'reviewed_at', 'analysis_complete',
-               'checked_material_ids', 'unchecked', 'rule_checks', 'findings', 'notes', 'workflow_checks'}
+               'checked_material_ids', 'unchecked', 'rule_checks', 'findings', 'notes', 'workflow_checks', 'account_checks'}
     if not isinstance(a, dict) or set(a) - allowed:
         raise ValueError('分析含未知字段；不支持通过率、总分或保证')
     if a.get('schema_version') != '1.0' or a.get('input_sha256') != bundle['input_sha256'] or a.get('bundle_sha256') != bundle['bundle_sha256']:
@@ -350,6 +358,7 @@ def validate_analysis(bundle, a):
                 raise ValueError('公约的AI辅助说明建议只作编辑提醒，实际生成内容请单独核查')
             if any(seen.get((rid, p)) != 'checked' for rid in ris for p in ps if (rid, p) in pairs):
                 raise ValueError('规则判断对应条款尚未完成核对')
+    account_checks.validate_checks(bundle, a)
     return stage_results(bundle, a)
 
 
@@ -395,10 +404,24 @@ def build_report(bundle, a):
     if stage:
         scope = MODES[stage['mode']] + ' · ' + ('成片提取证据与所附材料' if media else '所附材料与观察记录')
         scope += ''.join(f" · {key} SHA256 {digest[:12]}" for key, digest in stage['assets'].items())
+    account = {}
+    if 'account' in bundle:
+        # Keep private prompts and historical case notes out of the report.
+        results = [dict({k: v for k, v in hit.items() if k != 'hint'}, **a['account_checks'][hit['id']])
+                   for hit in bundle['account']['leads']]
+        account = {'platforms': bundle['account']['platforms'], 'checks': results,
+                   'config_sha256': bundle['account']['config_sha256']}
+    summary = {'status': status, 'label': LABELS[status], 'scope': scope, 'platforms': bundle['input']['platforms']}
+    if account:
+        summary['account'] = {p: dict(
+            revise=sum(f['basis'] == 'personal' and p in f['platforms'] for f in fs),
+            pending=sum(c['platform'] == p and c['status'] == 'pending' for c in results))
+            for p in account['platforms']}
     return {'schema_version': '1.0', 'tool_version': VERSION, 'input_sha256': bundle['input_sha256'],
             'bundle_sha256': bundle['bundle_sha256'], 'reviewed_at': a['reviewed_at'], 'reviewer': a['reviewer'],
             'analysis_complete': a['analysis_complete'],
-            'summary': {'status': status, 'label': LABELS[status], 'scope': scope, 'platforms': bundle['input']['platforms']},
+            'summary': summary,
+            **({'account': account} if account else {}),
             **({'workflow': stage, 'workflow_checks': a['workflow_checks']} if stage else {}),
             'materials': bundle['input']['materials'], 'coverage': {'checked_material_ids': a['checked_material_ids'], 'unchecked': unchecked, 'media':media},
             'findings': fs, 'source_status': current_sources, 'limitations': limitations,

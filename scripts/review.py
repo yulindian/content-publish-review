@@ -11,7 +11,7 @@ from pathlib import Path
 from review_core import (bundle_digest, canonical_hash, source_freshness, VERSION, PLATFORMS, SCENARIOS,
                          ENTRIES, load_input, load_registry,
                          prepare_bundle, review_template, build_report, write_outputs)
-from report_renderer import render_html, render_markdown
+from report_renderer import account_summary, render_html, render_markdown
 from workflow import MODES, attach_assets, changes, discover
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,6 +45,9 @@ def parser():
     prep.add_argument('--video', type=Path, help='核对成片原件与 --media 的 SHA-256')
     prep.add_argument('--media', type=Path, help='extract_video 生成的 media.json，可联审原稿')
     prep.add_argument('--profile', type=Path, help='可选的本地个人标准 JSON')
+    account = prep.add_mutually_exclusive_group()
+    account.add_argument('--account', type=Path, help='指定账号词表与历史记录，默认读取本技能目录的 account.local.json')
+    account.add_argument('--no-account', action='store_true', help='本轮停用默认账号词表与历史记录')
     prep.add_argument('--input', type=Path, help='UTF-8 JSON/TXT/MD/SRT')
     prep.add_argument('--out', required=True, type=Path, help='输出工作目录；重名文件拒绝覆盖')
     prep.add_argument('--platform', nargs='+', choices=PLATFORMS, help='JSON中已有平台时可省略')
@@ -113,7 +116,13 @@ def main(argv=None):
             if args.profile:
                 inp['profile']=read_json(args.profile)
             rules, sources, version = load_registry(args.registry)
-            bundle = prepare_bundle(inp, rules, sources, version, args.max_source_age_days)
+            path = args.account or ROOT/'account.local.json'
+            config = None
+            if not args.no_account and (args.account or path.exists()):
+                config = read_json(path)
+                if not isinstance(config, dict):
+                    raise ValueError('账号配置应为 JSON 对象')
+            bundle = prepare_bundle(inp, rules, sources, version, args.max_source_age_days, account=config)
             if stage:
                 bundle['workflow'] = stage
                 bundle['bundle_sha256'] = bundle_digest(bundle)
@@ -128,6 +137,12 @@ def main(argv=None):
                      '未明确商业性质时暂按普通分享；若实际为推广需重选场景。\n')
             if stage:
                 guide += '按 references/workflow.md 逐项填写 workflow_checks，未查项保留 pending 并说明原因。\n'
+            if 'account' in bundle:
+                hits = bundle['account']['leads']
+                guide += ('按 references/account-review.md 核对账号标准。检查未列出的竞品与画面露出，逐项填写 account_checks。'
+                          '避用词确认出现须关联 personal 修改项，历史记录和提醒词只供复核。账号要求与平台规则分别交付。\n')
+                print(f'账号检查已启用（{", ".join(bundle["account"]["platforms"])}），'
+                      f'避用词候选 {sum(h["action"] == "avoid" for h in hits)} 处，共 {len(hits)} 处待复核。')
             write_outputs(args.out, {'bundle.json': dump(bundle), 'review.json': dump(review_template(bundle)), 'review-guide.md': guide})
             print(f'已准备 {len(inp["materials"])} 份材料；语义审阅未完成。工作目录：{args.out.resolve()}')
             return 0
@@ -135,6 +150,9 @@ def main(argv=None):
         if args.command == 'render':
             write_outputs(args.out, {'report.json': dump(report), 'report.md': render_markdown(report), 'report.html': render_html(report)})
             print(f'报告：{(args.out/"report.html").resolve()}')
+        if report['summary'].get('account'):
+            print(account_summary(report))
+            print('平台规则检查', end=' · ')
         print(f'{report["summary"]["label"]}；范围：{report["summary"]["scope"]}。')
         return 0
     except (ValueError, OSError, KeyError, TypeError) as error:

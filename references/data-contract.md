@@ -23,6 +23,15 @@ platforms支持xiaohongshu、douyin、wechat_channels、wechat_mp、bilibili；s
 
 TXT/MD按一个body材料导入；SRT保留有效字幕时间，每条成为subtitle材料。成片经 extract_video.py 另提取，使用 --media 合并。
 
+## 2.2 账号标准
+
+话题可单列为 tags，仍支持写在配文中。账号配置独立于 profile。见[账号与竞品检查](account-review.md)和[配置样例](../examples/account.json)。
+
+- rules 每项含 platforms、group、terms、note 和 action（avoid 或 review）。history 使用 date 代替 action，只生成历史提醒。可用 scenarios 限定场景。词条是普通文字，支持大小写、全半角、空格、常用连接符和换行差异，同组同位置优先较长词。相邻同类定时材料间隔不超过 2 秒时也查跨段拼接。仍需核实原件和语境。
+- 仅当存在适用项时，bundle.account 含适用平台、配置摘要 config_sha256、leads。每处含独立 id、platform、action、group、hint、material_id、line、quote、start、end。跨段的 continuation 单独记录第二处原文。时间取对应材料。配置改变后重新 prepare，diff 对适用配置变更提示 full。
+- review.json 的 account_checks 保留模板全部键。例 `"A001":{"status":"revise","note":"已核实为抖音版口播中的产品名","finding_id":"F1"}`。每处填写复核理由。revise 绑定同一平台同一材料、覆盖命中位置的 personal 发现项，rule_ids 为空。跨段引用第一处，在说明中分别列出第二处及定位。重复原句用 start/end 区分。其余状态的 finding_id 留空。keep 只用于可保留的提醒或历史项。false_positive 只用于确认误报。pending 须注明证据缺口。不能以 keep 放行 avoid。
+- 报告保留独立的平台结论 summary.status。summary.account 按平台统计 personal 修改建议数和待核线索数，account.checks 保存逐处复核结果，不复制配置提示原文。未完成时以 analysis_complete 为准。不要将账号要求算作平台违规或直接使用平台结论代替账号检查。
+
 ## 2.1 按需审核
 
 新增材料类型 pinned_comment。指定 --mode 时 bundle 增加 workflow，记录 mode、assets 中的原件 SHA-256、warnings 和可选的 cover_observed 与 recognition。它们纳入 bundle_sha256。review.json 按模板提供 workflow_checks，report.json 同时保留两者。具体状态、材料要求和逐平台限制见[按需审核](workflow.md)。无模式时兼容原有输入和报告。

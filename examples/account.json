@@ -1,0 +1,28 @@
+{
+  "rules": [
+    {
+      "platforms": ["douyin"],
+      "action": "avoid",
+      "group": "竞品名称",
+      "terms": ["DemoDesk"],
+      "note": "该账号抖音版不点名，保留演示任务。"
+    },
+    {
+      "platforms": ["douyin", "xiaohongshu"],
+      "action": "review",
+      "group": "站外操作",
+      "terms": ["去搜", "邀请码"],
+      "note": "复核操作目的与最终去向。"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-01",
+      "platforms": ["douyin"],
+      "scenarios": ["commercial"],
+      "group": "资料领取",
+      "terms": ["领取样表"],
+      "note": "虚构示例。旧稿收到核实领取路径的提示，再查本次实际领取条件。"
+    }
+  ]
+}

@@ -17,13 +17,13 @@ STATUSES = {
     "incomplete": ("审核未完成", "当前材料或审核覆盖不足，暂不能形成完整结论。"),
 }
 BASIS = {"official": "规则依据", "inference": "结合规则推断", "pending": "待补证",
-         "editorial": "编辑建议", "personal": "个人建议"}
+         "editorial": "编辑建议", "personal": "账号标准"}
 SEVERITY = {"high": "高风险", "medium": "中风险", "low": "低风险"}
 SOURCE_STATES = {"verified": "已核验", "pending": "待核验", "missing": "来源缺失",
                  "unverified": "未核验", "unavailable": "来源不可用",
                  "navigation_only": "仅定位入口，正文未核验",
                  "outdated": "需更新", "stale": "需更新"}
-KINDS = {"title": "标题", "body": "正文", "caption": "配文", "script": "脚本", "pinned_comment": "置顶评论",
+KINDS = {"title": "标题", "body": "正文", "caption": "配文", "tags": "话题标签", "script": "脚本", "pinned_comment": "置顶评论",
          "subtitle": "字幕", "cover_text": "封面文字", "visual_observation": "画面观察",
          "audio_transcript": "音频转写"}
 _KEY = re.compile(
@@ -94,6 +94,38 @@ def _safe_url(value):
         return None
 
 
+def account_summary(report):
+    if not report.get('analysis_complete'):
+        return '账号检查未完成'
+    parts = []
+    for platform, counts in report['summary']['account'].items():
+        actions = []
+        if counts['revise']:
+            actions.append(f"建议修改 {counts['revise']} 项")
+        if counts['pending']:
+            actions.append(f"待核 {counts['pending']} 处")
+        if actions:
+            parts.append(f"{PLATFORMS.get(platform, platform)}账号标准 · " + '，'.join(actions))
+    return ' / '.join(parts) or '账号标准未发现需修改项'
+
+
+def _account_notes(report, materials):
+    labels = {'keep': '保留', 'pending': '待核', 'false_positive': '排除误报', 'revise': '建议修改'}
+    for hit in _records(report.get('account', {}).get('checks')):
+        def location(part):
+            mid = part['material_id']
+            timing = _material_time(materials.get(mid, {}))
+            return f"{mid} 第{part['line']}行 {timing}「{part['quote']}」"
+        where = location(hit)
+        if hit.get('continuation'):
+            where += ' / ' + location(hit['continuation'])
+        label = labels[hit['status']]
+        if hit.get('finding_id'):
+            label += ' ' + hit['finding_id']
+        group = ('历史提醒 · ' if hit['action'] == 'history' else '') + hit['group']
+        yield f"{PLATFORMS[hit['platform']]} · {group} · {label} · {where} {hit['note']}"
+
+
 def _view(report):
     summary = report.get("summary") or {}
     status = summary.get("status", "incomplete")
@@ -108,7 +140,10 @@ def _view(report):
                     material_by_id.get(finding.get("material_id"), {})))
                 for finding in _records(report.get("findings"))]
     risks = [f for f in findings if f.get("basis") not in {"editorial", "personal"}]
-    suggestions = [f for f in findings if f.get("basis") in {"editorial", "personal"}]
+    suggestions = [f for f in findings if f.get("basis") == "editorial"]
+    personal = [f for f in findings if f.get("basis") == "personal"]
+    for f in personal:
+        f['_platform'] = '、'.join(PLATFORMS.get(p, p) for p in _list(f.get('platforms')))
     priority = {"high": 0, "medium": 1, "low": 2}
     risks = sorted(risks, key=lambda f: priority.get(f.get("severity"), 3))
     coverage = report.get("coverage") or {}
@@ -125,7 +160,18 @@ def _view(report):
         for platform in _list(finding.get("platforms")):
             if platform not in platforms:
                 platforms.append(platform)
-    return {"status": status, "label": STATUSES[status][0], "guidance": STATUSES[status][1],
+    account = account_summary(report) if summary.get('account') else ''
+    attention = bool(personal or any(c.get('pending') for c in summary.get('account', {}).values()))
+    label, guidance = STATUSES[status]
+    if account:
+        if attention and status == 'no_obvious_issue':
+            label, guidance = account, '平台规则检查 · ' + label
+        else:
+            guidance = account
+    return {"status": status, "label": label, "guidance": guidance,
+            "tone": "needs_evidence" if attention and status == 'no_obvious_issue' else status,
+            "personal": personal, "account_notes": list(_account_notes(report, material_by_id)),
+            "priorities": risks + personal,
             "scope": summary.get("scope") or "未提供已查范围", "platforms": platforms,
             "checked": _list(coverage.get("checked_material_ids")), "pending": pending,
             "risks": risks, "suggestions": suggestions,
@@ -197,7 +243,7 @@ section{margin-bottom:22px}.section-note{font-size:13px;color:var(--muted);margi
 def _html_finding(finding, editorial=False, platform=None):
     severity = finding.get("severity", "low")
     css = "editorial" if editorial else (severity if severity in SEVERITY else "low")
-    label = BASIS.get(finding.get("basis"), "建议") if editorial else SEVERITY.get(severity, "风险等级未提供")
+    label = finding.get("_platform") or (BASIS.get(finding.get("basis"), "建议") if editorial else SEVERITY.get(severity, "风险等级未提供"))
     location = (f'<p class="muted compact">{_h(finding["_material_time"])}</p>'
                 if finding.get("_material_time") else "")
     return (
@@ -222,17 +268,26 @@ def render_html(report: dict) -> str:
               '<header><p class="eyebrow">CONTENT REVIEW</p><h1>发布前审核报告</h1>',
               '<p class="subtitle">把需要修改的表述、尚缺的证据和已查边界放在一起，供发布前逐项复核。</p>',
               f'<p class="meta">审核日期：{_h(report.get("reviewed_at", "未提供"))} · 审核者：{_h(report.get("reviewer", "未提供"))}</p></header>',
-              f'<div class="overview"><div class="panel {view["status"]}"><h2>结论</h2><p class="decision">{view["label"]}</p><p class="compact">{view["guidance"]}</p></div>',
+              f'<div class="overview"><div class="panel {view["tone"]}"><h2>结论</h2><p class="decision">{_h(view["label"])}</p><p class="compact">{_h(view["guidance"])}</p></div>',
               f'<div class="panel"><h2>已查范围</h2><p>{_h(view["scope"])}</p>',
               f'<p class="compact muted">平台：{_h("、".join(PLATFORMS.get(p, p) for p in view["platforms"]) or "未提供")}</p>',
               f'<p class="compact muted">已查材料：{_h(_checked_label(view))}</p>'
               + (f'<p class="compact source-state">{_h(_source_gap_label(view))}</p>' if _source_gap_label(view) else '') + '</div>',
               '<div class="panel"><h2>先改什么</h2>']
-    if view["risks"]:
-        chunks.append('<ol class="compact">' + ''.join(f'<li>{_h(f.get("suggestion", "补齐问题说明与修改建议"))}</li>' for f in view["risks"][:3]) + '</ol>')
+    if view["priorities"]:
+        chunks.append('<ol class="compact">' + ''.join(f'<li>{_h(f.get("suggestion", "补齐问题说明与修改建议"))}</li>' for f in view["priorities"][:3]) + '</ol>')
     else:
         chunks.append(f'<p class="compact">{"先补齐审核覆盖与待补资料，再形成修改清单。" if view["status"] != "no_obvious_issue" else "暂无明确修改项，核对待补证与最终发布版本。"}</p>')
-    chunks.append('</div></div><section><h2>平台风险与最小修改</h2><p class="section-note">风险与依据类型分别标注；推断和待补证均需继续核实。</p>')
+    chunks.append('</div></div>')
+    if view['personal'] or view['account_notes']:
+        chunks.append('<section><h2>账号标准</h2>')
+        chunks.extend(_html_finding(f, True) for f in view['personal'])
+        if view['account_notes']:
+            chunks.append('<details open><summary>逐处复核</summary><ul>')
+            chunks.extend(f'<li>{_h(note)}</li>' for note in view['account_notes'])
+            chunks.append('</ul></details>')
+        chunks.append('</section>')
+    chunks.append('<section><h2>平台风险与最小修改</h2><p class="section-note">风险与依据类型分别标注；推断和待补证均需继续核实。</p>')
     if not view["risks"]:
         chunks.append('<p class="empty">未形成问题清单；请结合审核状态、覆盖记录和待补证阅读。</p>')
     for platform in view["platforms"] + [None]:
@@ -288,7 +343,7 @@ def render_html(report: dict) -> str:
 
 def _markdown_finding(finding, platform=None):
     is_advice = finding.get("basis") in {"editorial", "personal"}
-    label = "文字建议" if is_advice else SEVERITY.get(finding.get("severity"), "风险等级未提供")
+    label = finding.get("_platform") or ("文字建议" if is_advice else SEVERITY.get(finding.get("severity"), "风险等级未提供"))
     location = ' · ' + _md(finding["_material_time"]) if finding.get("_material_time") else ""
     return [f'#### {_md(finding.get("id", "问题"))} · {_md(label)} · {_md(BASIS.get(finding.get("basis"), "依据待核"))}',
             '', f'材料：{_md(finding.get("material_id", "未标明"))}{location}', '',
@@ -303,14 +358,21 @@ def render_markdown(report: dict) -> str:
     """Return safe Markdown with the same evidence and scope as the HTML."""
     view = _view(report)
     lines = ['# 发布前审核报告', '', f'审核日期：{_md(report.get("reviewed_at", "未提供"))} · 审核者：{_md(report.get("reviewer", "未提供"))}', '',
-             '## 结论', '', f'**{view["label"]}**', '', view["guidance"], '',
+             '## 结论', '', f'**{_md(view["label"])}**', '', _md(view["guidance"]), '',
              '## 已查范围', '', _md(view["scope"]), '',
              f'平台：{_md("、".join(PLATFORMS.get(p, p) for p in view["platforms"]) or "未提供")}', '',
              f'已查材料：{_md(_checked_label(view))}', '', _md(_source_gap_label(view)), '', '## 先改什么', '']
-    if view["risks"]:
-        lines.extend(f'{i}. {_md(f.get("suggestion", "补齐问题说明与修改建议"))}' for i, f in enumerate(view["risks"][:3], 1))
+    if view["priorities"]:
+        lines.extend(f'{i}. {_md(f.get("suggestion", "补齐问题说明与修改建议"))}' for i, f in enumerate(view["priorities"][:3], 1))
     else:
         lines.append('先核对审核覆盖、待补证与最终发布版本。')
+    if view['personal'] or view['account_notes']:
+        lines.extend(['', '## 账号标准', ''])
+        for finding in view['personal']:
+            lines.extend(_markdown_finding(finding))
+        if view['account_notes']:
+            lines.extend(['### 逐处复核', ''])
+            lines.extend('- ' + _md(note) for note in view['account_notes'])
     lines.extend(['', '## 平台风险与最小修改', '', '风险与依据类型分别标注；推断和待补证均需继续核实。', ''])
     if not view["risks"]:
         lines.extend(['未形成问题清单；请结合审核状态、覆盖记录和待补证阅读。', ''])

@@ -12,7 +12,7 @@
 
 ## 准备
 
-以下是相对于 Skill 根目录的命令示例。真实任务用绝对路径，先执行 check-rules。关于录屏、抽样和本地语音识别见[成片说明](video.md)。
+以下是相对于 Skill 根目录的命令示例。真实任务用绝对路径，先执行 check-rules。按[账号与竞品检查](account-review.md)核对当前账号、适用平台和复核记录。关于录屏、抽样和本地语音识别见[成片说明](video.md)。
 
 ```sh
 python scripts/review.py prepare --mode script --input draft.md --platform xiaohongshu douyin --out work/script

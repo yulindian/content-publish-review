@@ -157,7 +157,7 @@ def stage_results(bundle, analysis):
     gaps, records = required_gaps(bundle), []
     kinds = {m['kind'] for m in bundle['input']['materials']}
     evidence = {'实际声音': ({'audio_transcript'}, '未提供实际音轨转写，字幕不能代替声音'),
-                '正文与标签': ({'body', 'caption'}, '缺少该平台正文与标签材料'),
+                '正文与标签': ({'body', 'caption', 'tags'}, '缺少该平台正文与标签材料'),
                 '置顶评论': ({'pinned_comment'}, '缺少该平台置顶评论材料')}
     for area in areas:
         item = checks[area]
@@ -184,6 +184,7 @@ def changes(before, after):
     def snapshot(b):
         data = b['input']
         state = {k: v for k, v in data.items() if k != 'materials'}
+        state['account_config'] = b.get('account', {}).get('config_sha256')
         for row in data['materials']:
             state.setdefault('material.' + row['kind'], []).append(row)
         if 'workflow' in b:

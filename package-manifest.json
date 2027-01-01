@@ -1,6 +1,6 @@
 {
   "package": "content-publish-review",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "license": "MIT",
   "files": [
     {
@@ -10,8 +10,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "5c2acb351a9e33dc5e0713c4ecb8a99434cdbf5a5db524362889d51968b84e46",
-      "bytes": 1391
+      "sha256": "8c7e4331338dfc048f3470594f43f60f23b6a1a0ff762e9b0d16b2c3bae02636",
+      "bytes": 1725
     },
     {
       "path": "LICENSE",
@@ -30,18 +30,23 @@
     },
     {
       "path": "README.md",
-      "sha256": "0cc02a1aebffe743e06873b7825e2cdeb78d07bf1393d72393e4acc8c71f4f08",
-      "bytes": 5968
+      "sha256": "ea1fdde80fdb99d19507e842bfadac733f94109b0f1f01b2785c6923c75c6548",
+      "bytes": 6322
     },
     {
       "path": "SKILL.md",
-      "sha256": "21e4cc8d8c0e7500822b14f606f7bdee36cbb000c840e191cee53c7df4c1cafa",
-      "bytes": 6975
+      "sha256": "7276566931992d524b996d9707515a0c48febc39b2b24f712a5e443f4692f267",
+      "bytes": 7701
     },
     {
       "path": "agents/openai.yaml",
       "sha256": "df429005ff897ad987549eb459744b3e1f01baf56e3039fd0074e69d76d5590c",
       "bytes": 325
+    },
+    {
+      "path": "examples/account.json",
+      "sha256": "47cf95b65888b1b25cb7d7d929ab57fdd3da83bc1712b666378c5a3b4b08f9f6",
+      "bytes": 723
     },
     {
       "path": "examples/profile.json",
@@ -64,14 +69,19 @@
       "bytes": 4338
     },
     {
+      "path": "references/account-review.md",
+      "sha256": "09e7d0375446ab0cf047153c601697311b8e8258b944eb32568bf645704668ca",
+      "bytes": 4047
+    },
+    {
       "path": "references/checklist.md",
       "sha256": "f4bc5d639ee2b239100c90540f56285149cbee193966e37675d7333db548729e",
       "bytes": 9515
     },
     {
       "path": "references/data-contract.md",
-      "sha256": "c20ebd951c1df6332b1c22523be4e50b175c432d18309e4196fb833bf6e10ea4",
-      "bytes": 6780
+      "sha256": "024c7703309574c4735c9b8e826b3486fa4fd76728ba2b73e4b8e15f650461e7",
+      "bytes": 8647
     },
     {
       "path": "references/maintaining.md",
@@ -95,8 +105,8 @@
     },
     {
       "path": "references/spoken-review.md",
-      "sha256": "0983e2791b14b8b8caf061642fe119f61fa9377b69f23c45024b372c43839967",
-      "bytes": 5661
+      "sha256": "f1fdbbe5b1696425cd577fcbe4c585730f6c453a134266b714a833c129bee5c1",
+      "bytes": 5903
     },
     {
       "path": "references/video.md",
@@ -105,8 +115,8 @@
     },
     {
       "path": "references/workflow.md",
-      "sha256": "973f293ab4cdf43503b10ad7a32c101aaa877c5b5577b5f38f761f8927774c5f",
-      "bytes": 5519
+      "sha256": "59b2008fba69a90234605fd0320f12aa8c58b0177a75a73ade47e24d84bd7c9e",
+      "bytes": 5615
     },
     {
       "path": "resources/history/1.1.0/rules.json",
@@ -127,6 +137,11 @@
       "path": "resources/sources.json",
       "sha256": "effce443356995d0d47cbee24804132bec4320d00c5d91765ce308eaa060e2d1",
       "bytes": 15540
+    },
+    {
+      "path": "scripts/account_checks.py",
+      "sha256": "68e0338dd55b2a93407a6ddcc840712b3d1e5c9ae4ccd6449326112199b08ec5",
+      "bytes": 8143
     },
     {
       "path": "scripts/address.py",
@@ -160,18 +175,18 @@
     },
     {
       "path": "scripts/report_renderer.py",
-      "sha256": "ec2b0cf2307d375bbc08a986c9aff0ee37570d95ea8539eb45af43ef54dc3b8a",
-      "bytes": 26017
+      "sha256": "b65a67f442811061f72867f3d3ae1113968a6d7c6f86fcacad7713efc2052f7e",
+      "bytes": 29198
     },
     {
       "path": "scripts/review.py",
-      "sha256": "e5329550fa6ba484208034c371b4dc14d73dc8e09aa860da3918a122b61a0ef3",
-      "bytes": 9126
+      "sha256": "1e2e37fb5bc94470e54437b84db1bd26ed04b1204e8441bb6f8af351bd2c52fd",
+      "bytes": 10557
     },
     {
       "path": "scripts/review_core.py",
-      "sha256": "7a962dadc885789f5ae10f090a6f3d0ffff02604c975990628761df9982cf374",
-      "bytes": 28814
+      "sha256": "1a6df49e3f939c6baf45e24553436572230722a0467a71ee17b806b5c394ea5a",
+      "bytes": 30196
     },
     {
       "path": "scripts/rule_diff.py",
@@ -180,8 +195,13 @@
     },
     {
       "path": "scripts/workflow.py",
-      "sha256": "0ee5ce1ef2d0cd036b56e6cb40371450ca818129383535c3aece894fed983f03",
-      "bytes": 10282
+      "sha256": "37365a5089bcc063e0bfb26e8db0105fe68f19d654e6dd6625e63849f70cde99",
+      "bytes": 10366
+    },
+    {
+      "path": "tests/test_account.py",
+      "sha256": "4dc1c689f3d134e11bd4656001539a41d0c1abda9f4cd56d58eee91767ddd78f",
+      "bytes": 9212
     },
     {
       "path": "tests/test_cli.py",
